@@ -1,3 +1,5 @@
+import random
+
 def create_board():
     """Creates an empty Sudoku board."""
     board = [[0] * 9 for _ in range(9)]
@@ -39,3 +41,11 @@ def get_candidates(board, row, column):
         if is_valid_move(board, row, column, number):
             candidates.append(number)
     return candidates
+
+def find_empty_cell(board):
+    for row in range(9):
+        for column in range(9):
+            if board[row][column] == 0:
+                return row, column
+
+    return None
